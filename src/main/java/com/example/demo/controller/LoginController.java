@@ -30,7 +30,6 @@ public class LoginController {
 	
 	@PostMapping("/loginAuth")
 	public LoginModel loginAuth(@RequestBody RequestLoginForm request) {
-		System.out.println("aaaaaaaaaaa");
 		LoginModel loginModel = new LoginModel();
 		loginModel = service.loginAuth(request.getMailAddress(), request.getPassword());
 		

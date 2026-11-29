@@ -6,6 +6,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,11 +33,16 @@ class LoginControllerTest {
 	void loginAuth_login_success() throws Exception {
 		LoginModel model = new LoginModel();
 		model.setUser_id("1");
+		model.setPassword("password-hash");
+		model.setSolt("password-salt");
 
 		when(service.loginAuth(anyString(), anyString())).thenReturn(model);
 
 		mockMvc.perform(post("/api/loginAuth").contentType(MediaType.APPLICATION_JSON)
-				.content("{\"mailAddress\":\"a\",\"password\":\"b\"}")).andExpect(status().isOk());
+				.content("{\"mailAddress\":\"a\",\"password\":\"b\"}"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.password").doesNotExist())
+				.andExpect(jsonPath("$.solt").doesNotExist());
 	}
 
 	@Test

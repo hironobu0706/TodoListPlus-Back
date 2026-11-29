@@ -16,8 +16,8 @@ public class LoginRepository {
 	@Autowired
 	private LoginMapper mapper;
 
-	public LoginModel loginAuth(String mailAddress, String password) {
-		return mapper.loginAuth(mailAddress, password);
+	public LoginModel loginAuth(String mailAddress) {
+		return mapper.loginAuth(mailAddress);
 	}
 
 	/**

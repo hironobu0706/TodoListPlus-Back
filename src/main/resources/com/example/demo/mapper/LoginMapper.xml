@@ -6,21 +6,24 @@
 		select
           user_id
           ,user_name
+          ,password
+          ,solt
 		from login
 		where
 		  mail_Address = #{mailAddress}
-		  AND password = #{password}
 	</select>
 	<insert id="createCustomer">
 		insert into login (
 		mail_address,
 		password,
+		solt,
 		user_name,
 		created_by,
 		updated_by)
 		values(
 		#{mail_address},
 		#{password},
+		#{solt},
 		#{user_name},
 		#{created_by},
 		#{updated_by});

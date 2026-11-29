@@ -7,7 +7,7 @@ import com.example.demo.model.LoginModel;
 
 @Mapper
 public interface LoginMapper {
-	LoginModel loginAuth(String mailAddress, String password);
+	LoginModel loginAuth(String mailAddress);
 
 	int createCustomer(LoginEntity request);
 }
